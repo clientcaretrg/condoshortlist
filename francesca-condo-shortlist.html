@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Condo Shortlist</title>
+<style>
+:root{
+  --ink:#333333; --deep:#295c6f; --sage:#71a495; --mist:#e1ece8; --paper:#f2f2f2;
+  --white:#ffffff; --line:#dfe6e3; --shadow:0 1px 3px rgba(41,92,111,.08),0 8px 24px rgba(41,92,111,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Georgia",serif; color:var(--ink); background:var(--paper);
+  line-height:1.5; -webkit-font-smoothing:antialiased;
+}
+.sans{font-family:"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* Hero */
+.hero{background:var(--deep);color:var(--white);padding:56px 0 44px}
+.hero .wrap{display:block}
+.eyebrow{font-family:"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:700;color:var(--sage);margin-bottom:16px}
+.hero h1{font-size:38px;line-height:1.12;font-weight:400;letter-spacing:-.01em;max-width:16ch;margin-bottom:14px}
+.hero p{font-family:"Helvetica Neue",Arial,sans-serif;font-size:15px;max-width:60ch;color:#d3e2e6;line-height:1.6}
+.hero .meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:28px;font-family:"Helvetica Neue",Arial,sans-serif}
+.hero .meta div{display:flex;flex-direction:column;gap:3px}
+.hero .meta .n{font-size:26px;font-weight:600;font-family:"Georgia",serif}
+.hero .meta .l{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--sage)}
+
+/* Controls */
+.controls{position:sticky;top:0;z-index:20;background:rgba(242,242,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 0}
+.controls .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl-label{font-family:"Helvetica Neue",Arial,sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--deep);font-weight:700;margin-right:2px}
+.chip{font-family:"Helvetica Neue",Arial,sans-serif;font-size:13px;padding:7px 14px;border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:2px;cursor:pointer;transition:all .15s;white-space:nowrap}
+.chip:hover{border-color:var(--sage)}
+.chip[aria-pressed="true"]{background:var(--deep);color:var(--white);border-color:var(--deep)}
+.chip:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+.spacer{flex:1}
+.count{font-family:"Helvetica Neue",Arial,sans-serif;font-size:13px;color:var(--deep);font-weight:600}
+
+/* Section intro */
+.intro{padding:40px 0 8px}
+.intro h2{font-size:13px;font-family:"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--deep);font-weight:700;display:flex;align-items:center;gap:12px}
+.intro h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.intro p{font-family:"Helvetica Neue",Arial,sans-serif;font-size:14px;color:#5a6b6b;margin-top:10px;max-width:70ch}
+
+/* Building group */
+.group{margin-top:28px}
+.group-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:2px solid var(--deep);margin-bottom:18px}
+.group-head .addr{font-size:22px;font-weight:400}
+.group-head .town{font-family:"Helvetica Neue",Arial,sans-serif;font-size:13px;color:var(--sage);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.group-head .facts{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;color:#6b7a7a;margin-left:auto}
+.multi-badge{font-family:"Helvetica Neue",Arial,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--mist);color:var(--deep);padding:4px 9px;border-radius:2px}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:3px;box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 4px 8px rgba(41,92,111,.1),0 16px 40px rgba(41,92,111,.1)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.unit{font-size:20px;font-weight:400}
+.unit .u{color:var(--sage)}
+.price{font-size:19px;font-weight:600;color:var(--deep);white-space:nowrap;font-family:"Helvetica Neue",Arial,sans-serif}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
+.tag{font-family:"Helvetica Neue",Arial,sans-serif;font-size:11px;padding:3px 8px;background:var(--paper);border:1px solid var(--line);border-radius:2px;color:#556}
+.tag.oh{background:var(--sage);color:var(--white);border-color:var(--sage);font-weight:600}
+.tag.new{background:var(--deep);color:#fff;border-color:var(--deep);font-weight:600}
+.note{font-family:"Helvetica Neue",Arial,sans-serif;font-size:13.5px;line-height:1.55;color:#485757;margin-bottom:14px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-family:"Helvetica Neue",Arial,sans-serif;font-size:12.5px;padding-top:14px;border-top:1px solid var(--line);margin-top:auto}
+.specs div{display:flex;justify-content:space-between;gap:8px}
+.specs .k{color:#8a9797}
+.specs .v{color:var(--ink);font-weight:600;text-align:right}
+.amen{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;color:#7a8888;line-height:1.5;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+
+/* Honest note */
+.callout{background:var(--mist);border-left:3px solid var(--deep);padding:22px 24px;margin:44px 0 8px;border-radius:0 3px 3px 0}
+.callout h3{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--deep);font-weight:700;margin-bottom:8px}
+.callout p{font-family:"Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.6;color:#3f4f4f}
+.callout p+p{margin-top:10px}
+.callout b{color:var(--deep)}
+
+.empty{font-family:"Helvetica Neue",Arial,sans-serif;text-align:center;color:#8a9797;padding:60px 20px;font-size:15px}
+
+footer{margin-top:56px;padding:32px 0 48px;border-top:1px solid var(--line)}
+footer .wrap{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:#8a9797;line-height:1.6}
+footer b{color:var(--deep)}
+
+@media (max-width:640px){
+  .hero h1{font-size:28px}
+  .hero{padding:40px 0 32px}
+  .cards{grid-template-columns:1fr}
+  .group-head .facts{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">The Rasner Group &middot; Prepared for your search</div>
+    <h1>Newer condos worth seeing this weekend</h1>
+    <p>A curated shortlist from the current market, filtered to newer, professionally managed mid-rise and high-rise buildings within your budget. Organized by building, so you can see where more than one unit is available to walk through in a single stop.</p>
+    <div class="meta">
+      <div><span class="n" id="m-count">22</span><span class="l">Units shortlisted</span></div>
+      <div><span class="n">6</span><span class="l">Buildings with 2+ units</span></div>
+      <div><span class="n">$515K&ndash;$799K</span><span class="l">Price range</span></div>
+      <div><span class="n">2016&ndash;2025</span><span class="l">Year built</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="controls" aria-label="Filter listings">
+  <div class="wrap">
+    <span class="ctl-label">Beds</span>
+    <button class="chip" data-f="beds" data-v="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="beds" data-v="1" aria-pressed="false">1 bed</button>
+    <button class="chip" data-f="beds" data-v="2" aria-pressed="false">2 bed</button>
+    <span class="ctl-label" style="margin-left:14px">Area</span>
+    <button class="chip" data-f="town" data-v="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="town" data-v="Brighton" aria-pressed="false">Brighton</button>
+    <button class="chip" data-f="town" data-v="Somerville" aria-pressed="false">Somerville</button>
+    <button class="chip" data-f="town" data-v="Cambridge" aria-pressed="false">Cambridge</button>
+    <span class="ctl-label" style="margin-left:14px">Budget</span>
+    <button class="chip" data-f="bud" data-v="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="bud" data-v="750" aria-pressed="false">At/under $750K</button>
+    <span class="spacer"></span>
+    <span class="count" id="live-count"></span>
+  </div>
+</nav>
+
+<main class="wrap" id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <p><b>About this list.</b> These are active listings selected from a 48-unit market snapshot across Boston, Cambridge, Somerville and Melrose. Older buildings, low-rise and townhouse units, and buildings with condo fees above roughly $1,200 a month were set aside to focus on the newer, managed-building profile you described. Prices, fees and availability change; anything here can be confirmed before you view.</p>
+    <p style="margin-top:12px">Questions or want to add a stop? <b>Ilya &middot; The Rasner Group &middot; ilya@rasnergroup.com &middot; (617) 823-9780</b></p>
+  </div>
+</footer>
+
+<script>
+const DATA = [{"mls":"73541760","street":"100 Lincoln St","unit":"#202","town":"Brighton","price":775000,"beds":2,"baths":2,"gar":1,"pk":0,"yr":2025,"sqft":901,"fee":635,"style":"Mid-Rise","status":"ACT","dom":17,"oh":"Sun 11:00-12:30","tier":"A","note":"Brand-new 2-bed, right at budget. One of the only true 2-beds in new construction in reach.","amenities":"Fitness center, resident lounge, roof deck, garage, concierge, pet-friendly"},{"mls":"73530245","street":"100 Lincoln St","unit":"#305","town":"Brighton","price":799000,"beds":2,"baths":2,"gar":1,"pk":0,"yr":2024,"sqft":937,"fee":736,"style":"Mid-Rise","status":"ACT","dom":38,"oh":"Sun 11:00-12:30","tier":"A","note":"Larger 2-bed with private deck, top of budget. Same building as #202.","amenities":"Resident lounge, gym, roof deck, garage, elevator, pet-friendly"},{"mls":"73548097","street":"97 Elmwood St","unit":"#102","town":"Cambridge (N. Camb)","price":775000,"beds":2,"baths":1,"gar":1,"pk":0,"yr":2023,"sqft":772,"fee":374,"style":"Mid-Rise","status":"NEW","dom":2,"oh":"","tier":"A","note":"The standout Cambridge 2-bed: newer, Davis Square area, very low fee.","amenities":"Garage, elevator, in-unit laundry, bike storage"},{"mls":"73490719","street":"99 Tremont St","unit":"#513","town":"Brighton","price":795000,"beds":2,"baths":2,"gar":2,"pk":0,"yr":2018,"sqft":1053,"fee":690,"style":"Mid-Rise","status":"ACT","dom":110,"oh":"","tier":"A","note":"Top-floor 2-bed, 1,053 sf, two garage spaces. Top of budget.","amenities":"Concierge, gym, club lounge, media room, 2 garage spaces"},{"mls":"73547017","street":"99 Tremont St","unit":"#U205","town":"Brighton","price":515000,"beds":1,"baths":1,"gar":0,"pk":1,"yr":2018,"sqft":616,"fee":396,"style":"Mid-Rise","status":"NEW","dom":3,"oh":"Sun 12:00-1:30","tier":"A","note":"Great-value 1-bed, lowest fee in a newer building. Same building as #513.","amenities":"Gym, roof deck, garage, package room, pet wash"},{"mls":"73542700","street":"50 Leo M Birmingham","unit":"#503","town":"Brighton","price":599000,"beds":1,"baths":1,"gar":0,"pk":1,"yr":2021,"sqft":708,"fee":726,"style":"Mid-Rise","status":"ACT","dom":15,"oh":"","tier":"A","note":"2021 1-bed well under budget, Fisher & Paykel kitchen, prized parking by lobby.","amenities":"Garage, pet wash, elevator, in-unit laundry"},{"mls":"73532408","street":"50 Leo M Birmingham","unit":"#201","town":"Brighton","price":679000,"beds":1,"baths":1,"gar":1,"pk":0,"yr":2021,"sqft":706,"fee":605,"style":"Mid-Rise","status":"ACT","dom":33,"oh":"","tier":"A","note":"2021 1-bed, low fee, co-working and dog run in building.","amenities":"Co-working, dog run, pet wash, garage, roof deck"},{"mls":"73505068","street":"50 Leo M Birmingham","unit":"#409","town":"Brighton","price":699000,"beds":1,"baths":1,"gar":1,"pk":0,"yr":2021,"sqft":685,"fee":621,"style":"Mid-Rise","status":"ACT","dom":82,"oh":"","tier":"A","note":"2021 corner 1-bed with balcony and garage parking.","amenities":"Co-working, fitness, roof lounge, pet spa, garage"},{"mls":"73529603","street":"70 Leo Birmingham","unit":"#304","town":"Brighton","price":599000,"beds":1,"baths":1,"gar":1,"pk":0,"yr":2023,"sqft":673,"fee":688,"style":"Mid-Rise","status":"ACT","dom":39,"oh":"","tier":"A","note":"2023 new construction 1-bed, well under budget.","amenities":"Garage, fitness, clubroom, roof deck"},{"mls":"73516645","street":"70 Leo Birmingham","unit":"#0504","town":"Brighton","price":599000,"beds":1,"baths":1,"gar":2,"pk":1,"yr":2023,"sqft":673,"fee":688,"style":"Mid-Rise","status":"ACT","dom":61,"oh":"Sun 1:00-2:00","tier":"A","note":"2023 1-bed, same price as #304 but includes extra parking. Easy to show.","amenities":"Concierge, fitness, resident lounge, pool table, dog area, garage"},{"mls":"73503485","street":"50 Hichborn St","unit":"#204","town":"Brighton","price":725000,"beds":1,"baths":1,"gar":1,"pk":0,"yr":2020,"sqft":732,"fee":599,"style":"Mid-Rise","status":"ACT","dom":86,"oh":"","tier":"A","note":"2020 1-bed plus den, under budget, low fee, Boston Landing.","amenities":"Fitness, sky lounge, roof deck, garage, in-unit laundry"},{"mls":"73501183","street":"191 Washington St","unit":"#423","town":"Brighton","price":755000,"beds":1,"baths":1,"gar":0,"pk":1,"yr":2022,"sqft":696,"fee":634,"style":"High-Rise","status":"ACT","dom":89,"oh":"","tier":"A","note":"2022 1-bed at Stratus, right at budget. Note: parking space, not garage.","amenities":"Concierge, fitness, sauna, library lounge, terraces, pool access"},{"mls":"73500314","street":"191 Washington St","unit":"#413","town":"Brighton","price":686000,"beds":1,"baths":1,"gar":0,"pk":1,"yr":2022,"sqft":676,"fee":619,"style":"High-Rise","status":"ACT","dom":91,"oh":"","tier":"A","note":"2022 1-bed at Stratus, under budget. Same building as #423.","amenities":"Concierge, fitness, sauna, roof deck, terraces, pool access"},{"mls":"73505824","street":"519 Broadway","unit":"#407","town":"Somerville","price":675000,"beds":1,"baths":1,"gar":0,"pk":1,"yr":2020,"sqft":877,"fee":373,"style":"Mid-Rise","status":"ACT","dom":81,"oh":"","tier":"A","note":"2020 1-bed, 877 sf, very low fee, Magoun Square. Best Somerville value.","amenities":"Roof deck, fitness, theater room, clubhouse, bike room"},{"mls":"73537422","street":"84 Prospect St","unit":"#203","town":"Somerville","price":759800,"beds":1,"baths":1,"gar":1,"pk":0,"yr":2025,"sqft":634,"fee":328,"style":"Mid-Rise","status":"ACT","dom":25,"oh":"","tier":"A","note":"Brand-new 2025 1-bed, lowest fee in the set. Compact at 634 sf.","amenities":"Rooftop deck, bike storage, private balcony, garage"},{"mls":"73488079","street":"180 Telford St","unit":"#605","town":"Brighton","price":519000,"beds":1,"baths":1,"gar":1,"pk":1,"yr":2018,"sqft":496,"fee":576,"style":"Mid-Rise","status":"ACT","dom":116,"oh":"","tier":"A","note":"Lowest-priced newer managed unit. Small at 496 sf, more of a value option.","amenities":"Fitness, elevator, garage, waterfront community"},{"mls":"73497154","street":"1515 Commonwealth Ave","unit":"#508","town":"Brighton","price":799000,"beds":1,"baths":1,"gar":1,"pk":0,"yr":2025,"sqft":838,"fee":881,"style":"Mid-Rise","status":"ACT","dom":132,"oh":"","tier":"B","note":"Brand-new, loaded amenities, but top of budget and higher fee.","amenities":"Concierge, WFH pods, sim, clubroom, putting green, pet spa, garage"},{"mls":"73482990","street":"214 Market St","unit":"#201","town":"Brighton","price":788000,"beds":2,"baths":2,"gar":2,"pk":0,"yr":2019,"sqft":1201,"fee":837,"style":"Mid-Rise","status":"ACT","dom":129,"oh":"Sun 11:00-12:30","tier":"B","note":"Big 2-bed (1,201 sf) with 2 parking, but higher fee and top of budget.","amenities":"Elevator, gym, private deck, 2 parking, package center"},{"mls":"73541517","street":"180 Telford St","unit":"#617","town":"Brighton","price":698000,"beds":1,"baths":1,"gar":1,"pk":0,"yr":2018,"sqft":707,"fee":802,"style":"Mid-Rise","status":"ACT","dom":17,"oh":"","tier":"B","note":"2018 top-floor 1-bed, Charles River views, but fee over $800.","amenities":"Concierge, fitness, rowing room, courtyard, garage"},{"mls":"73518947","street":"180 Telford St","unit":"#321","town":"Brighton","price":679900,"beds":1,"baths":1,"gar":1,"pk":0,"yr":2018,"sqft":784,"fee":790,"style":"Mid-Rise","status":"ACT","dom":59,"oh":"","tier":"B","note":"2018 1-bed, river-area, fee near $800. Same building as #617.","amenities":"Doorman, club lounge, courtyard, fitness, garage"},{"mls":"73497322","street":"50 Hichborn","unit":"#304","town":"Brighton","price":789000,"beds":1,"baths":1,"gar":1,"pk":0,"yr":2020,"sqft":746,"fee":613,"style":"Mid-Rise","status":"ACT","dom":91,"oh":"","tier":"B","note":"2020 1-bed plus den, low fee, but top of budget.","amenities":"Fitness, sky lounge, roof deck, garage"},{"mls":"73474641","street":"9 Medford","unit":"#410","town":"Somerville","price":599000,"beds":1,"baths":1,"gar":0,"pk":1,"yr":2016,"sqft":814,"fee":775,"style":"Mid-Rise","status":"ACT","dom":157,"oh":"","tier":"B","note":"2016 1-bed, well under budget, convenient Somerville location.","amenities":"Elevator, professionally managed, transit access"}];
+
+const TIERS = {
+  A: {title:"Strong fits", blurb:"Newer construction, managed buildings, priced at or near budget. Prioritize these for the weekend."},
+  B: {title:"Worth a look, with a tradeoff", blurb:"Also newer and managed, but each comes with one thing to weigh: a higher condo fee, a smaller footprint, or a price at the very top of budget."}
+};
+
+const state = {beds:"all", town:"all", bud:"all"};
+
+function money(n){return "$"+n.toLocaleString()}
+
+function passes(d){
+  if(state.beds!=="all" && String(d.beds)!==state.beds) return false;
+  if(state.town!=="all" && !d.town.startsWith(state.town)) return false;
+  if(state.bud==="750" && d.price>750000) return false;
+  return true;
+}
+
+function card(d){
+  const tags=[];
+  if(d.status==="NEW") tags.push('<span class="tag new">New listing</span>');
+  if(d.oh) tags.push('<span class="tag oh">Open Sun '+d.oh.replace("Sun ","")+'</span>');
+  tags.push('<span class="tag">'+d.yr+'</span>');
+  tags.push('<span class="tag">'+d.style+'</span>');
+  const park = d.gar>0 ? (d.gar+" garage") : (d.pk+" parking");
+  return `<article class="card">
+    <div class="card-top">
+      <div class="unit">Unit <span class="u">${d.unit}</span></div>
+      <div class="price">${money(d.price)}</div>
+    </div>
+    <div class="tags">${tags.join("")}</div>
+    <div class="note">${d.note}</div>
+    <div class="specs">
+      <div><span class="k">Beds</span><span class="v">${d.beds} bd / ${d.baths} ba</span></div>
+      <div><span class="k">Size</span><span class="v">${d.sqft.toLocaleString()} sf</span></div>
+      <div><span class="k">Condo fee</span><span class="v">$${d.fee}/mo</span></div>
+      <div><span class="k">Parking</span><span class="v">${park}</span></div>
+    </div>
+    <div class="amen">${d.amenities}</div>
+  </article>`;
+}
+
+function groupsFor(tier){
+  const items = DATA.filter(d=>d.tier===tier && passes(d));
+  const byB = {};
+  items.forEach(d=>{const k=d.street; (byB[k]=byB[k]||[]).push(d)});
+  // order buildings: multi-unit first, then by best (lowest) price
+  return Object.entries(byB).sort((a,b)=>{
+    if((b[1].length>1)-(a[1].length>1)) return (b[1].length>1)-(a[1].length>1);
+    return Math.min(...a[1].map(x=>x.price)) - Math.min(...b[1].map(x=>x.price));
+  });
+}
+
+function render(){
+  const app=document.getElementById("app");
+  let html="", total=0;
+  for(const tier of ["A","B"]){
+    const groups=groupsFor(tier);
+    const n=groups.reduce((s,g)=>s+g[1].length,0);
+    total+=n;
+    if(n===0) continue;
+    html+=`<section class="intro"><h2>${TIERS[tier].title}</h2><p>${TIERS[tier].blurb}</p></section>`;
+    for(const [street,units] of groups){
+      units.sort((a,b)=>a.price-b.price);
+      const fees=units.map(u=>u.fee), yrs=units.map(u=>u.yr);
+      const feeR = fees.length>1 ? `Fees $${Math.min(...fees)}\u2013$${Math.max(...fees)}/mo` : `Fee $${fees[0]}/mo`;
+      const yrR = (Math.min(...yrs)===Math.max(...yrs)) ? `Built ${yrs[0]}` : `Built ${Math.min(...yrs)}\u2013${Math.max(...yrs)}`;
+      const badge = units.length>1 ? `<span class="multi-badge">${units.length} units here</span>` : "";
+      html+=`<section class="group">
+        <div class="group-head">
+          <span class="addr">${street}</span>
+          <span class="town">${units[0].town}</span>
+          ${badge}
+          <span class="facts">${yrR} &middot; ${feeR}</span>
+        </div>
+        <div class="cards">${units.map(card).join("")}</div>
+      </section>`;
+    }
+    if(tier==="A"){
+      html+=`<div class="callout">
+        <h3>One thing to know before the weekend</h3>
+        <p>At $750K in cash, a <b>two-bedroom in new construction</b> is the hardest thing to find. In this whole market it really only exists at <b>100 Lincoln St</b> (two units), <b>97 Elmwood St</b> in Cambridge, and <b>99 Tremont #513</b>, and all sit at the top of budget. Nearly everything else newer is a spacious one-bedroom, often with a den.</p>
+        <p>So the honest choice is this: a newer one-bed with lower fees and room to spare on price, or a brand-new two-bed right at the ceiling. Worth deciding which matters more before you walk in, and we can build the day around that.</p>
+      </div>`;
+    }
+  }
+  if(total===0) html=`<div class="empty">No units match these filters. Try widening the budget or area.</div>`;
+  app.innerHTML=html;
+  document.getElementById("live-count").textContent=total+" showing";
+}
+
+document.querySelectorAll(".chip").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const f=btn.dataset.f, v=btn.dataset.v;
+    state[f]=v;
+    document.querySelectorAll(`.chip[data-f="${f}"]`).forEach(b=>b.setAttribute("aria-pressed", b===btn?"true":"false"));
+    render();
+  });
+});
+render();
+</script>
+</body>
+</html>
