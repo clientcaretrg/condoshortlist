@@ -144,7 +144,7 @@ const DATA = [{"mls":"73541760","street":"100 Lincoln St","unit":"#202","town":"
 
 const TIERS = {
   A: {title:"Strong fits", blurb:"Newer construction, managed buildings, priced at or near budget. Prioritize these for the weekend."},
-  B: {title:"Worth a look, with a tradeoff", blurb:"Also newer and managed, but each comes with one thing to weigh: a higher condo fee, a smaller footprint, or a price at the very top of budget."}
+  B: {title:"Worth a look, with one thing to weigh", blurb:"Also newer and managed, and appealing in their own right. Each just has one detail to keep in mind: a higher condo fee, a smaller footprint, or a price at the top of budget."}
 };
 
 const state = {beds:"all", town:"all", bud:"all"};
@@ -220,9 +220,10 @@ function render(){
     }
     if(tier==="A"){
       html+=`<div class="callout">
-        <h3>One thing to know before the weekend</h3>
-        <p>At $750K in cash, a <b>two-bedroom in new construction</b> is the hardest thing to find. In this whole market it really only exists at <b>100 Lincoln St</b> (two units), <b>97 Elmwood St</b> in Cambridge, and <b>99 Tremont #513</b>, and all sit at the top of budget. Nearly everything else newer is a spacious one-bedroom, often with a den.</p>
-        <p>So the honest choice is this: a newer one-bed with lower fees and room to spare on price, or a brand-new two-bed right at the ceiling. Worth deciding which matters more before you walk in, and we can build the day around that.</p>
+        <h3>You have two great directions here</h3>
+        <p>The market is giving you a real choice, and both paths are strong. If a <b>brand-new two-bedroom</b> is the priority, you have genuine options at <b>100 Lincoln St</b> (two units), <b>97 Elmwood St</b> in Cambridge, and <b>99 Tremont</b>, all newer buildings with the space and finishes you are after.</p>
+        <p>Or, if you would rather keep more room in your budget and lower monthly costs, the newer <b>one-bedrooms</b> below deliver a lot: many with a den, lower condo fees, and the same managed-building lifestyle. You would be buying comfortably rather than at the top.</p>
+        <p>Neither is a compromise. It comes down to what matters more to you right now, space or flexibility, and we will build the weekend around whichever way you are leaning.</p>
       </div>`;
     }
   }
